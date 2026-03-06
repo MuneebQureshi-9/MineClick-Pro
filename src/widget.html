@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MineClick Widget</title>
+  <link rel="stylesheet" href="styles/global.css">
+  <link rel="stylesheet" href="styles/widget.css">
+</head>
+<body>
+  <div class="widget-container">
+    <div class="drag-handle">
+      <span class="material-symbols-rounded">drag_indicator</span>
+    </div>
+    
+    <div class="widget-content">
+      <button class="btn btn-primary start-btn" id="startBtn">
+        <span class="material-symbols-rounded">play_arrow</span>
+      </button>
+      <button class="btn stop-btn hidden" id="stopBtn">
+        <span class="material-symbols-rounded">stop</span>
+      </button>
+      
+      <div class="widget-stats">
+        <span id="statusText" class="status-ready">READY</span>
+        <span id="hotkeyText" class="hotkey-text">F6</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const startBtn = document.getElementById('startBtn');
+      const stopBtn = document.getElementById('stopBtn');
+      const statusText = document.getElementById('statusText');
+      const hotkeyText = document.getElementById('hotkeyText');
+      
+      let settings = {};
+      try {
+        if (window.api) {
+          settings = await window.api.getSettings();
+          hotkeyText.textContent = settings.hotkey || 'F6';
+        }
+      } catch(e) {}
+
+      function setClickingUI(clicking) {
+        startBtn.classList.toggle('hidden', clicking);
+        stopBtn.classList.toggle('hidden', !clicking);
+        
+        if (clicking) {
+          statusText.textContent = 'MINING';
+          statusText.className = 'status-mining';
+          startBtn.classList.add('active');
+        } else {
+          statusText.textContent = 'READY';
+          statusText.className = 'status-ready';
+          startBtn.classList.remove('active');
+        }
+      }
+
+      startBtn.addEventListener('click', async () => {
+        if (window.api) {
+          await window.api.startClicking();
+          setClickingUI(true);
+        }
+      });
+
+      stopBtn.addEventListener('click', async () => {
+        if (window.api) {
+          await window.api.stopClicking();
+          setClickingUI(false);
+        }
+      });
+
+      if (window.api) {
+        window.api.onClickingState((data) => {
+          setClickingUI(data.isClicking);
+        });
+        
+        // Listen for hotkey updates
+        window.api.onUpdateOverlay((data) => {
+           if (data.hotkey) {
+             hotkeyText.textContent = data.hotkey;
+           }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

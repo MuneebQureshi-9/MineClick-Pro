@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MineClick Pro</title>
+  <link rel="stylesheet" href="styles/global.css">
+  <link rel="stylesheet" href="styles/dashboard.css">
+  <link rel="stylesheet" href="styles/presets.css">
+  <link rel="stylesheet" href="styles/settings.css">
+</head>
+<body>
+  <!-- Custom Title Bar -->
+  <div class="title-bar">
+    <span class="title-bar-text">MINECLICK PRO</span>
+    <div class="title-bar-controls">
+      <button id="minimizeBtn" title="Minimize">
+        <span class="material-symbols-rounded">remove</span>
+      </button>
+      <button id="closeBtn" class="close-btn" title="Close">
+        <span class="material-symbols-rounded">close</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="app-layout">
+    <!-- ===== LEFT SIDEBAR ===== -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <svg class="sidebar-logo-icon" viewBox="0 0 32 32" fill="none">
+          <rect x="4" y="4" width="24" height="4" rx="1" fill="#4AE67A"/>
+          <rect x="4" y="8" width="4" height="12" rx="1" fill="#4AE67A" opacity="0.7"/>
+          <rect x="24" y="8" width="4" height="12" rx="1" fill="#4AE67A" opacity="0.7"/>
+          <rect x="14" y="12" width="4" height="16" rx="1" fill="#8B6914"/>
+          <rect x="12" y="6" width="2" height="2" fill="#2A7A48"/>
+          <rect x="18" y="6" width="2" height="2" fill="#2A7A48"/>
+        </svg>
+        <div>
+          <span class="sidebar-logo-text">MineClick</span>
+          <span class="sidebar-logo-sub">Auto-Clicker Client</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-item active" data-page="dashboard">
+          <span class="material-symbols-rounded">dashboard</span>
+          Dashboard
+        </div>
+        <div class="nav-item" data-page="presets">
+          <span class="material-symbols-rounded">tune</span>
+          Presets
+        </div>
+        <div class="nav-item" data-page="settings">
+          <span class="material-symbols-rounded">settings</span>
+          Settings
+        </div>
+        <div class="nav-item" data-page="about">
+          <span class="material-symbols-rounded">info</span>
+          About
+        </div>
+      </nav>
+
+      <div class="sidebar-status">
+        <div class="status-chip">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">Status: Ready</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT AREA ===== -->
+    <div class="content-area" style="display:flex; flex:1; overflow:hidden;">
+
+      <!-- ===== PAGE: DASHBOARD ===== -->
+      <div id="page-dashboard" class="page-view" style="display:flex; flex:1;">
+        <!-- Center Panel -->
+        <div class="center-panel">
+          <!-- Click Configuration -->
+          <div class="config-section">
+            <div class="config-section-title">Click Configuration</div>
+
+            <!-- CPS Slider -->
+            <div class="cps-control">
+              <div class="cps-header">
+                <span class="cps-label">Clicks Per Second (1–20)</span>
+                <span class="cps-value" id="cpsDisplay">10</span>
+              </div>
+              <input type="range" id="cpsSlider" min="1" max="20" step="0.5" value="10">
+              <div class="cps-range">
+                <span>1 CPS</span>
+                <span>20 CPS</span>
+              </div>
+            </div>
+
+            <!-- Click Type -->
+            <div style="margin-top: var(--space-5);">
+              <label class="section-header" style="margin-bottom: var(--space-2);">Mouse Button</label>
+              <div class="segmented-control" id="clickTypeControl">
+                <button class="active" data-value="left">LEFT</button>
+                <button data-value="right">RIGHT</button>
+                <button data-value="both">BOTH</button>
+              </div>
+            </div>
+
+            <!-- Action Mode -->
+            <div style="margin-top: var(--space-5);">
+              <label class="section-header" style="margin-bottom: var(--space-2);">Action Mode</label>
+              <div class="segmented-control" id="actionModeControl">
+                <button class="active" data-value="click" title="Rapidly click the button">CLICK</button>
+                <button data-value="hold" title="Continuously hold the button">HOLD</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hotkey Binding -->
+          <div class="config-section">
+            <div class="config-section-title">Hotkey Binding</div>
+            <div class="hotkey-display">
+              <div class="hotkey-key" id="hotkeyDisplay">F6</div>
+              <button class="btn btn-ghost btn-sm" id="rebindBtn">
+                <span class="material-symbols-rounded" style="font-size:14px;">keyboard</span>
+                REBIND
+              </button>
+            </div>
+          </div>
+
+          <!-- Target Mode -->
+          <div class="config-section">
+            <div class="config-section-title">Target Mode</div>
+            <div class="radio-group" id="targetModeGroup">
+              <label class="radio-option">
+                <input type="radio" name="targetMode" value="follow" checked>
+                <span class="radio-dot"></span>
+                <span class="radio-label">Follow Cursor</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="targetMode" value="fixed">
+                <span class="radio-dot"></span>
+                <span class="radio-label">Fixed Position</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="targetMode" value="center">
+                <span class="radio-dot"></span>
+                <span class="radio-label">Screen Center</span>
+              </label>
+            </div>
+            <div class="coord-inputs hidden" id="coordInputs">
+              <div class="coord-group">
+                <label>X</label>
+                <input type="number" id="fixedX" value="0">
+              </div>
+              <div class="coord-group">
+                <label>Y</label>
+                <input type="number" id="fixedY" value="0">
+              </div>
+              <button class="btn btn-ghost btn-sm" id="pickPositionBtn">
+                <span class="material-symbols-rounded" style="font-size:14px;">my_location</span>
+                PICK
+              </button>
+            </div>
+          </div>
+
+          <!-- Action Bar -->
+          <div class="action-bar">
+            <button class="btn btn-primary start-btn" id="startBtn">
+              <span class="material-symbols-rounded">play_arrow</span>
+              START MINING
+            </button>
+            <button class="btn stop-btn hidden" id="stopBtn">
+              <span class="material-symbols-rounded">stop</span>
+              STOP MINING
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Stats Panel -->
+        <aside class="stats-panel">
+          <div class="stats-panel-title">Live Stats</div>
+
+          <div class="stat-card">
+            <span class="stat-label">Total Clicks</span>
+            <span class="stat-value" id="totalClicks">0</span>
+          </div>
+
+          <div class="stat-card">
+            <span class="stat-label">Session Duration</span>
+            <span class="stat-value small" id="sessionDuration">00:00:00</span>
+          </div>
+
+          <div class="stat-card cps-meter">
+            <span class="stat-label">Current CPS</span>
+            <span class="stat-value small" id="currentCPS">0</span>
+            <div class="cps-meter-bar">
+              <div class="cps-meter-fill" id="cpsMeterFill"></div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <span class="stat-label">Activity Visualizer</span>
+            <div class="activity-visualizer">
+              <div class="activity-circle" id="activityCircle">
+                <div class="activity-circle-inner"></div>
+                <div class="activity-ring" id="activityRing"></div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- ===== PAGE: PRESETS ===== -->
+      <div id="page-presets" class="page-view" style="display:none; flex:1;">
+        <div class="presets-page">
+          <div class="presets-header">
+            <div>
+              <div class="presets-title">Mining Profiles</div>
+              <div class="presets-subtitle">Manage and load your saved auto-clicker configurations.</div>
+            </div>
+          </div>
+          <div class="presets-grid" id="presetsGrid">
+            <!-- Presets rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== PAGE: SETTINGS ===== -->
+      <div id="page-settings" class="page-view" style="display:none; flex:1;">
+        <div class="settings-page">
+          <div class="settings-title">Settings</div>
+
+          <!-- Application Preferences -->
+          <div class="settings-group">
+            <div class="settings-group-title">Application Preferences</div>
+
+            <div class="settings-row">
+              <div class="settings-row-info">
+                <span class="settings-row-label">Start on Windows Boot</span>
+                <span class="settings-row-desc">Launch MineClick Pro when Windows starts</span>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="startOnBoot">
+                <div class="toggle-track"></div>
+              </label>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-row-info">
+                <span class="settings-row-label">Minimize to Tray</span>
+                <span class="settings-row-desc">Keep running in system tray when closed</span>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="minimizeToTray" checked>
+                <div class="toggle-track"></div>
+              </label>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-row-info">
+                <span class="settings-row-label">Floating Widget</span>
+                <span class="settings-row-desc">Show manual start/stop button in full screen</span>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="showWidget" checked>
+                <div class="toggle-track"></div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Overlay Customization -->
+          <div class="settings-group">
+            <div class="settings-group-title">Overlay Customization</div>
+
+            <div class="settings-row" style="flex-direction:column; align-items:flex-start; gap: var(--space-3);">
+              <span class="settings-row-label">Crosshair Style</span>
+              <div class="crosshair-picker" id="crosshairPicker">
+                <div class="crosshair-option active" data-style="diamond" title="Diamond">
+                  <svg viewBox="0 0 28 28" fill="none">
+                    <path d="M4 4 L10 4 L10 6 L4 6Z" fill="#4AE67A"/>
+                    <path d="M18 4 L24 4 L24 6 L18 6Z" fill="#4AE67A"/>
+                    <path d="M4 22 L10 22 L10 24 L4 24Z" fill="#4AE67A"/>
+                    <path d="M18 22 L24 22 L24 24 L18 24Z" fill="#4AE67A"/>
+                    <path d="M4 4 L6 4 L6 10 L4 10Z" fill="#4AE67A"/>
+                    <path d="M22 4 L24 4 L24 10 L22 10Z" fill="#4AE67A"/>
+                    <path d="M4 18 L6 18 L6 24 L4 24Z" fill="#4AE67A"/>
+                    <path d="M22 18 L24 18 L24 24 L22 24Z" fill="#4AE67A"/>
+                    <rect x="13" y="13" width="2" height="2" fill="#4AE67A"/>
+                  </svg>
+                </div>
+                <div class="crosshair-option" data-style="dot" title="Dot">
+                  <svg viewBox="0 0 28 28" fill="none">
+                    <circle cx="14" cy="14" r="4" fill="#4AE67A"/>
+                  </svg>
+                </div>
+                <div class="crosshair-option" data-style="plus" title="Plus">
+                  <svg viewBox="0 0 28 28" fill="none">
+                    <rect x="13" y="4" width="2" height="20" fill="#4AE67A"/>
+                    <rect x="4" y="13" width="20" height="2" fill="#4AE67A"/>
+                  </svg>
+                </div>
+                <div class="crosshair-option" data-style="pixel" title="Pixel Block">
+                  <svg viewBox="0 0 28 28" fill="none">
+                    <rect x="12" y="12" width="4" height="4" fill="#4AE67A"/>
+                    <rect x="8" y="8" width="4" height="4" fill="#4AE67A" opacity="0.5"/>
+                    <rect x="16" y="8" width="4" height="4" fill="#4AE67A" opacity="0.5"/>
+                    <rect x="8" y="16" width="4" height="4" fill="#4AE67A" opacity="0.5"/>
+                    <rect x="16" y="16" width="4" height="4" fill="#4AE67A" opacity="0.5"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-row-info">
+                <span class="settings-row-label">Overlay Color</span>
+                <span class="settings-row-desc">Crosshair and overlay accent color</span>
+              </div>
+              <div class="color-picker-row">
+                <div class="color-presets" id="colorPresets">
+                  <div class="color-preset active" data-color="#4AE67A" style="background:#4AE67A;"></div>
+                  <div class="color-preset" data-color="#E6E64A" style="background:#E6E64A;"></div>
+                  <div class="color-preset" data-color="#4AE6E6" style="background:#4AE6E6;"></div>
+                  <div class="color-preset" data-color="#E64A4A" style="background:#E64A4A;"></div>
+                  <div class="color-preset" data-color="#E6E6E6" style="background:#E6E6E6;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-row-info">
+                <span class="settings-row-label">Overlay Size</span>
+                <span class="settings-row-desc">Crosshair size in pixels</span>
+              </div>
+              <div class="size-slider-group">
+                <input type="range" id="overlaySize" min="24" max="96" value="48" step="4">
+                <span class="size-slider-value" id="overlaySizeValue">48px</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== PAGE: ABOUT ===== -->
+      <div id="page-about" class="page-view" style="display:none; flex:1;">
+        <div class="settings-page">
+          <div class="about-section" style="display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; gap:var(--space-4);">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+              <rect x="8" y="8" width="48" height="8" rx="2" fill="#4AE67A" opacity="0.8"/>
+              <rect x="8" y="16" width="8" height="16" rx="1" fill="#4AE67A" opacity="0.6"/>
+              <rect x="48" y="16" width="8" height="16" rx="1" fill="#4AE67A" opacity="0.6"/>
+              <rect x="28" y="24" width="8" height="28" rx="1" fill="#8B6914"/>
+              <rect x="22" y="10" width="4" height="4" fill="#2A7A48"/>
+              <rect x="38" y="10" width="4" height="4" fill="#2A7A48"/>
+            </svg>
+            <div style="font-family:var(--font-display); font-size:24px; font-weight:700; color:var(--accent-green);">MineClick Pro</div>
+            <div class="about-version">Version 1.0.0</div>
+            <div class="about-disclaimer">
+              ⚠️ This auto-clicker is intended for single-player and creative mode use only. 
+              Using auto-clickers on multiplayer servers may violate server rules and trigger anti-cheat systems. 
+              Use responsibly.
+            </div>
+            <div style="color:var(--text-secondary); font-size:11px; margin-top:var(--space-4);">
+              Built with Electron • © 2026 MineClick Pro
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content-area -->
+  </div><!-- /app-layout -->
+
+  <!-- ===== PRESET MODAL ===== -->
+  <div class="modal-overlay hidden" id="presetModal">
+    <div class="modal">
+      <div class="modal-title" id="modalTitle">New Preset</div>
+      <div class="modal-field">
+        <label>Preset Name</label>
+        <input type="text" id="presetNameInput" placeholder="e.g. Stone Mining">
+      </div>
+      <div class="modal-field">
+        <label>Clicks Per Second</label>
+        <input type="number" id="presetCpsInput" min="1" max="20" step="0.5" value="10">
+      </div>
+      <div class="modal-field">
+        <label>Click Type</label>
+        <div class="segmented-control" id="presetClickType">
+          <button class="active" data-value="left">LEFT</button>
+          <button data-value="right">RIGHT</button>
+          <button data-value="both">BOTH</button>
+        </div>
+      </div>
+      <div class="modal-field">
+        <label>Jitter (px)</label>
+        <input type="number" id="presetJitterInput" min="0" max="10" step="0.5" value="0">
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="modalCancelBtn">CANCEL</button>
+        <button class="btn btn-primary" id="modalSaveBtn">SAVE</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

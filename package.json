@@ -1,0 +1,35 @@
+{
+  "name": "mineclick-pro",
+  "version": "1.0.0",
+  "description": "MineClick Pro — Minecraft Auto-Clicker Desktop App",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "author": "MineClick Pro",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "electron-store": "^8.2.0"
+  },
+  "devDependencies": {
+    "electron": "^40.7.0",
+    "electron-builder": "^26.8.1"
+  },
+  "build": {
+    "appId": "com.mineclick.pro",
+    "productName": "MineClick Pro",
+    "directories": {
+      "output": "build"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "allowToChangeInstallationDirectory": false
+    }
+  }
+}

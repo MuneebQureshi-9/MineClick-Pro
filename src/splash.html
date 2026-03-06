@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MineClick Pro Installer</title>
+    <link rel="stylesheet" href="styles/global.css" />
+    <link rel="stylesheet" href="styles/splash.css" />
+  </head>
+  <body>
+    <div class="splash-container">
+      <!-- Floating Particles -->
+      <div class="splash-particles" id="particles"></div>
+
+      <div class="splash-content">
+        <!-- Animated Pickaxe -->
+        <svg
+          class="pickaxe-icon"
+          viewBox="0 0 64 64"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <!-- Pickaxe handle -->
+          <rect x="28" y="32" width="8" height="28" rx="1" fill="#8B6914" />
+          <rect x="30" y="34" width="4" height="24" rx="1" fill="#A07818" />
+          <!-- Pickaxe head -->
+          <rect x="8" y="8" width="48" height="8" rx="2" fill="#7A7A7A" />
+          <rect x="12" y="4" width="40" height="8" rx="2" fill="#9A9A9A" />
+          <rect x="8" y="16" width="8" height="16" rx="1" fill="#7A7A7A" />
+          <rect x="48" y="16" width="8" height="16" rx="1" fill="#7A7A7A" />
+          <!-- Green gem accents -->
+          <rect x="22" y="6" width="4" height="4" fill="#4AE67A" />
+          <rect x="38" y="6" width="4" height="4" fill="#4AE67A" />
+          <rect x="30" y="8" width="4" height="4" fill="#2A7A48" />
+        </svg>
+
+        <div class="splash-title">MINECLICK PRO</div>
+        <div class="splash-tagline">Automate. Mine. Dominate.</div>
+
+        <!-- Minecraft-style Progress Bar -->
+        <div class="progress-container">
+          <div class="progress-label">Initializing components...</div>
+          <div class="progress-bar" id="progressBar">
+            <!-- 12 segments -->
+          </div>
+        </div>
+
+        <button
+          class="btn btn-primary splash-btn"
+          id="launchBtn"
+          style="display: none"
+        >
+          <span class="material-symbols-rounded">rocket_launch</span>
+          LAUNCH APP
+        </button>
+
+        <div class="splash-version">v1.0.0</div>
+      </div>
+    </div>
+
+    <script>
+      // Generate particles
+      const particlesContainer = document.getElementById("particles");
+      for (let i = 0; i < 20; i++) {
+        const particle = document.createElement("div");
+        particle.className = "particle";
+        particle.style.left = Math.random() * 100 + "%";
+        particle.style.animationDuration = 4 + Math.random() * 6 + "s";
+        particle.style.animationDelay = Math.random() * 5 + "s";
+        particle.style.width = 2 + Math.random() * 3 + "px";
+        particle.style.height = particle.style.width;
+        particlesContainer.appendChild(particle);
+      }
+
+      // Generate progress segments
+      const progressBar = document.getElementById("progressBar");
+      const segmentCount = 12;
+      for (let i = 0; i < segmentCount; i++) {
+        const seg = document.createElement("div");
+        seg.className = "progress-segment";
+        progressBar.appendChild(seg);
+      }
+
+      // Animate progress
+      const segments = progressBar.querySelectorAll(".progress-segment");
+      const progressLabel = document.querySelector(".progress-label");
+      const launchBtn = document.getElementById("launchBtn");
+
+      const labels = [
+        "Loading modules...",
+        "Initializing click engine...",
+        "Calibrating CPS...",
+        "Preparing overlay...",
+        "Loading presets...",
+        "Ready!",
+      ];
+
+      let segIndex = 0;
+      const fillInterval = setInterval(() => {
+        if (segIndex < segments.length) {
+          segments[segIndex].classList.add("filled");
+          const labelIndex = Math.floor(
+            (segIndex / segments.length) * labels.length,
+          );
+          progressLabel.textContent =
+            labels[Math.min(labelIndex, labels.length - 1)];
+          segIndex++;
+        } else {
+          clearInterval(fillInterval);
+          progressLabel.textContent = "Ready!";
+          launchBtn.style.display = "flex";
+          launchBtn.style.animation = "fade-in 300ms ease forwards";
+          
+          // Auto-launch
+          setTimeout(() => {
+            if (window.api) window.api.launchFromSplash();
+          }, 800);
+        }
+      }, 200);
+
+      // Launch button
+      launchBtn.addEventListener("click", () => {
+        if (window.api) {
+          window.api.launchFromSplash();
+        }
+      });
+    </script>
+  </body>
+</html>

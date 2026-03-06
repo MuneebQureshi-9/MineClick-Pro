@@ -1,0 +1,13 @@
+node_modules/
+dist/
+build/
+output.log
+crash.log
+error_log.txt
+error_report.txt
+debug_out.log
+debug_err.log
+error2.log
+*.lnk
+.vscode/
+settings.json

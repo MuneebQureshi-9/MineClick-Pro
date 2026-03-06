@@ -1,0 +1,145 @@
+/* ===== Splash Screen Styles ===== */
+.splash-container {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+}
+
+.splash-container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(ellipse at center, rgba(74, 230, 122, 0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.splash-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--space-8);
+  animation: fade-in 600ms ease forwards;
+}
+
+/* Pickaxe Icon */
+.pickaxe-icon {
+  width: 80px;
+  height: 80px;
+  animation: pickaxe-swing 1.5s ease-in-out infinite;
+  filter: drop-shadow(0 0 12px rgba(74, 230, 122, 0.4));
+}
+
+.splash-title {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--accent-green);
+  letter-spacing: 0.04em;
+  animation: glow-text 3s ease infinite;
+}
+
+.splash-tagline {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--text-secondary);
+  letter-spacing: 0.02em;
+}
+
+/* Minecraft-style Progress Bar */
+.progress-container {
+  width: 300px;
+  margin-top: var(--space-4);
+}
+
+.progress-label {
+  font-family: var(--font-display);
+  font-size: 11px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-2);
+  text-align: center;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 20px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+}
+
+.progress-segment {
+  flex: 1;
+  height: 100%;
+  background: var(--bg-elevated);
+  border-radius: 1px;
+  transition: background 200ms ease;
+}
+
+.progress-segment.filled {
+  background: var(--accent-green);
+  box-shadow: 0 0 6px rgba(74, 230, 122, 0.5);
+}
+
+.splash-version {
+  font-family: var(--font-display);
+  font-size: 11px;
+  color: var(--text-secondary);
+  opacity: 0.5;
+  margin-top: var(--space-2);
+}
+
+.splash-btn {
+  margin-top: var(--space-4);
+  width: 300px;
+  padding: 14px;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+}
+
+/* Particles background */
+.splash-particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: var(--accent-green);
+  opacity: 0.3;
+  border-radius: 0;
+  animation: float-particle linear infinite;
+}
+
+@keyframes float-particle {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.3; }
+  90% { opacity: 0.3; }
+  100% { transform: translateY(-20px) rotate(360deg); opacity: 0; }
+}

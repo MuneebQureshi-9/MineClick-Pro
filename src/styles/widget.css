@@ -1,0 +1,107 @@
+.widget-container {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  background-color: rgba(13, 15, 14, 0.85); /* Semi-transparent background */
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  backdrop-filter: blur(4px);
+  -webkit-app-region: drag; /* Makes the entire background dragable */
+  padding: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  font-family: var(--font-body);
+}
+
+.drag-handle {
+  width: 24px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255,255,255,0.05);
+  border-right: 1px solid var(--border-color);
+  color: var(--text-muted);
+  font-size: 16px;
+  cursor: grab;
+  /* Already draggable from parent, but ensures explicit target */
+}
+
+.drag-handle:active {
+  cursor: grabbing;
+}
+
+.widget-content {
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  gap: 8px;
+  flex: 1;
+  -webkit-app-region: no-drag; /* Buttons should not be draggable to allow clicks */
+}
+
+.btn {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.btn-primary {
+  background-color: rgba(74, 230, 122, 0.1);
+  border: 1px solid var(--accent-green);
+  color: var(--accent-green);
+}
+
+.btn-primary:hover {
+  background-color: rgba(74, 230, 122, 0.2);
+}
+
+.stop-btn {
+  background-color: rgba(230, 74, 74, 0.1) !important;
+  color: #E64A4A !important;
+  border: 1px solid #E64A4A !important;
+}
+
+.stop-btn:hover {
+  background-color: rgba(230, 74, 74, 0.2) !important;
+}
+
+.widget-stats {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.status-ready {
+  font-family: var(--font-display);
+  font-size: 10px;
+  color: var(--text-secondary);
+  font-weight: bold;
+}
+
+.status-mining {
+  font-family: var(--font-display);
+  font-size: 10px;
+  color: var(--accent-green);
+  font-weight: bold;
+  text-shadow: 0 0 5px var(--accent-green);
+}
+
+.hotkey-text {
+  font-size: 9px;
+  color: var(--text-muted);
+}
+
+/* Helpers */
+.hidden {
+  display: none !important;
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MineClick Overlay</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/overlay.css">
+</head>
+<body>
+  <div class="overlay-container">
+    <div class="crosshair crosshair-diamond" id="crosshair" style="--ch-size:48px; --ch-color:#4AE67A;">
+      <div class="crosshair-bracket tl"></div>
+      <div class="crosshair-bracket tr"></div>
+      <div class="crosshair-bracket bl"></div>
+      <div class="crosshair-bracket br"></div>
+      <div class="crosshair-center"></div>
+      <div class="pulse-ring" id="pulseRing"></div>
+    </div>
+    <div class="cps-badge" id="cpsBadge">0 CPS</div>
+  </div>
+
+  <script>
+    let clickCount = 0;
+    let cpsTracker = [];
+
+    // Pulse animation on click
+    function triggerPulse() {
+      const ring = document.getElementById('pulseRing');
+      ring.classList.remove('animate');
+      void ring.offsetWidth; // force reflow
+      ring.classList.add('animate');
+      
+      // Track CPS
+      const now = Date.now();
+      cpsTracker.push(now);
+      cpsTracker = cpsTracker.filter(t => now - t < 1000);
+      document.getElementById('cpsBadge').textContent = cpsTracker.length + ' CPS';
+    }
+
+    // Listen for click events from main process
+    if (window.api) {
+      window.api.onOverlayClick(() => {
+        triggerPulse();
+      });
+
+      window.api.onUpdateOverlay((data) => {
+        const ch = document.getElementById('crosshair');
+        if (data.color) {
+          ch.style.setProperty('--ch-color', data.color);
+        }
+        if (data.size) {
+          ch.style.setProperty('--ch-size', data.size + 'px');
+        }
+      });
+    }
+  </script>
+</body>
+</html>
